@@ -1,0 +1,787 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="x-apple-device-pixel-ratio" content="3">
+<title>Next Ride Motors LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&amp;family=Montserrat:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --gold-pale: #F5E6B8;
+    --black: #080808;
+    --dark: #111010;
+    --surface: #181410;
+    --surface2: #1E1A12;
+    --text-dim: rgba(201,168,76,0.55);
+    --text-muted: rgba(255,255,255,0.45);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .page { position: relative; z-index: 1; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 6px 20px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .logo-area {
+    width: 340px;
+    height: 220px;
+    border-radius: 16px;
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 36px;
+    background: #000;
+    box-shadow: 0 0 0 8px rgba(201,168,76,0.08), 0 0 60px rgba(201,168,76,0.35), 0 0 120px rgba(201,168,76,0.12);
+    overflow: hidden;
+    position: relative;
+    padding: 8px;
+  }
+
+  .logo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, var(--gold-pale) 60%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+
+  .divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: #0a0800;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    filter: brightness(1.1);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(201,168,76,0.15);
+  }
+
+  .btn-icon { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-icon svg { width: 100%; height: 100%; }
+  .btn-primary svg { color: #0a0800; }
+  .btn-outline svg { color: var(--gold); }
+  
+  .contact-icon svg { color: var(--gold); }
+  .fb-icon svg { color: white; fill: white; }
+  .contact-icon svg use,
+  .contact-icon svg path { color: var(--gold); }
+
+  .scroll-hint {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 40px;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.5) translateY(-10px); }
+    50% { opacity: 1; transform: scaleY(1) translateY(0); }
+  }
+
+  section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-rule {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 48px;
+    opacity: 0.6;
+  }
+
+  #cars { max-width: 1100px; }
+
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+
+  .car-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .car-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .car-card:hover::before { opacity: 1; }
+
+  .car-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.08);
+  }
+
+  .car-year { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .car-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: #fff; margin-bottom: 8px; letter-spacing: 1px; }
+  .car-details { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 20px; line-height: 1.7; }
+  .car-price { font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--gold); letter-spacing: 1px; }
+  .car-price span { font-size: 11px; font-weight: 400; color: var(--text-muted); letter-spacing: 2px; margin-left: 4px; }
+
+  .car-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .btn-more-pics {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 1px;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .btn-more-pics:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+  .car-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  .badge-available { background: rgba(6,214,160,0.12); color: #06d6a0; border: 1px solid rgba(6,214,160,0.3); }
+  .badge-sold { background: rgba(234,67,53,0.12); color: #ea4335; border: 1px solid rgba(234,67,53,0.3); }
+  .badge-pending { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  .car-icon { width: 100%; height: 80px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid rgba(201,168,76,0.08); padding-bottom: 20px; }
+  .car-icon svg { width: 120px; height: auto; opacity: 0.3; fill: var(--gold); transition: opacity 0.3s; }
+  .car-card:hover .car-icon svg { opacity: 0.6; }
+
+  .car-photo { width: 100%; aspect-ratio: 16 / 9; margin-bottom: 20px; border-bottom: 1px solid rgba(201,168,76,0.08); background: linear-gradient(135deg, rgba(201,168,76,0.16), rgba(201,168,76,0.02)), #0b0b0b; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .car-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .car-note { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.7; margin: -8px 0 18px; }
+
+  .ads-section { padding: 0 24px 80px; max-width: 1100px; margin: 0 auto; }
+  .ads-banner { background: var(--surface); border: 1px solid rgba(201,168,76,0.2); border-left: 3px solid var(--gold); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .ads-text .ads-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .ads-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: #fff; letter-spacing: 1px; }
+  .ads-text p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .ads-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: transparent; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gold); transition: all 0.3s; white-space: nowrap; }
+  .ads-cta:hover { background: var(--gold); color: #0a0800; }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+  @media (max-width: 700px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .cars-grid { grid-template-columns: 1fr; }
+    .ads-banner { flex-direction: column; align-items: flex-start; }
+  }
+
+  .panel { background: var(--surface); border: 1px solid rgba(201,168,76,0.12); padding: 40px 32px; }
+  .panel-title { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .panel-title::after { content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2); }
+
+  .contact-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.04); text-decoration: none; color: inherit; transition: all 0.2s; }
+  .contact-item:hover .contact-label { color: var(--gold-light); }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon { width: 36px; height: 36px; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold); }
+  .contact-icon svg { width: 16px; height: 16px; fill: currentColor; }
+  .contact-meta { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+  .contact-label { font-size: 14px; font-weight: 600; color: #fff; letter-spacing: 0.5px; }
+
+  .hours-list { display: flex; flex-direction: column; gap: 0; }
+  .hour-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12px; }
+  .hour-row:last-child { border-bottom: none; }
+  .hour-row.today-row { background: rgba(201,168,76,0.04); margin: 0 -32px; padding: 11px 32px; }
+  .hour-day { font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; min-width: 110px; }
+  .today-row .hour-day { color: #fff; }
+  .today-pill { font-size: 8px; letter-spacing: 1px; padding: 2px 7px; background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.3); border-radius: 999px; text-transform: uppercase; }
+  .hour-time { font-size: 12px; font-weight: 600; color: #fff; letter-spacing: 0.5px; }
+  .hour-time.appt-time { color: #F0A500; }
+  .hour-time.closed-time { color: #ea4335; }
+  .hour-bar { flex: 1; height: 2px; background: rgba(255,255,255,0.06); border-radius: 1px; margin: 0 16px; overflow: hidden; }
+  .hour-bar-fill { height: 100%; background: rgba(201,168,76,0.35); border-radius: 1px; transition: width 0.8s ease; }
+  .today-row .hour-bar-fill { background: var(--gold); }
+
+  .finance-section { background: var(--surface2); border-top: 1px solid rgba(201,168,76,0.1); border-bottom: 1px solid rgba(201,168,76,0.1); padding: 80px 24px; text-align: center; }
+  .finance-inner { max-width: 900px; margin: 0 auto; }
+  .finance-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; margin-top: 48px; }
+  .finance-step { background: var(--surface); border: 1px solid rgba(201,168,76,0.1); padding: 32px 24px; position: relative; transition: all 0.3s; }
+  .finance-step:hover { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.03); }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: rgba(201,168,76,0.12); line-height: 1; margin-bottom: 12px; }
+  .step-title { font-weight: 700; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .step-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+  .social-section { padding: 80px 24px; max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-items: stretch; }
+  @media (max-width: 600px) { .social-section { grid-template-columns: 1fr; } }
+
+  .fb-panel { background: var(--surface); border: 1px solid rgba(201,168,76,0.12); padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .fb-icon { width: 60px; height: 60px; background: #1877f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .fb-icon svg { width: 32px; height: 32px; fill: white; }
+  .fb-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: #fff; }
+  .fb-handle { font-size: 11px; letter-spacing: 1px; color: var(--text-muted); }
+
+  .qr-panel { background: var(--surface); border: 1px solid rgba(201,168,76,0.12); padding: 40px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .qr-box { width: 140px; height: 140px; background: #fff; border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center; padding: 10px; }
+  .qr-box canvas { width: 100% !important; height: 100% !important; }
+  .qr-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+
+  .appt-banner { background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.03) 100%); border: 1px solid rgba(201,168,76,0.3); border-top: 2px solid var(--gold); padding: 40px 24px; text-align: center; margin: 0 auto; max-width: 100%; }
+  .appt-banner .appt-label { font-size: 9px; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .appt-banner p { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--gold-pale); letter-spacing: 2px; font-weight: 300; }
+  .appt-banner strong { font-weight: 600; color: var(--gold-light); }
+
+  footer { background: #050505; border-top: 1px solid rgba(201,168,76,0.12); padding: 40px 24px; text-align: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+  footer p { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; }
+  .footer-temp { margin-top: 20px; padding: 14px 28px; background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); display: inline-block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+
+  .full-divider { border: none; border-top: 1px solid rgba(201,168,76,0.08); margin: 0; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<canvas id="bg" width="1282" height="776"></canvas>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-badge">Premium Pre-Owned Vehicles</div>
+
+    <div class="logo-area">
+      <img src="logo.png" alt="Next Ride Motors Logo" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    </div>
+
+    <h1>Next Ride Motors LLC</h1>
+    <p class="hero-sub">Newark, Ohio &nbsp;·&nbsp; Quality Pre-Owned Vehicles</p>
+    <div class="divider"></div>
+
+    <div class="cta-row">
+      <a href="tel:6145957783" class="btn-primary">
+        <svg class="btn-icon"><use href="icons.svg#icon-phone"/></svg>
+        (614) 595-7783
+      </a>
+      <a href="tel:7405623211" class="btn-outline">
+        <svg class="btn-icon"><use href="icons.svg#icon-phone"/></svg>
+        (740) 562-3211
+      </a>
+      <a href="https://maps.app.goo.gl/GCfqZ9bQzQjF8QBX9" target="_blank" class="btn-outline">
+        <svg class="btn-icon"><use href="icons.svg#icon-location"/></svg>
+        Directions
+      </a>
+    </div>
+
+    <div class="scroll-hint">Explore</div>
+  </div>
+
+  <!-- CARS SECTION -->
+  <section id="cars" class="reveal">
+    <div class="section-label">Our Inventory</div>
+    <h2 class="section-title">Featured <span>Vehicles</span></h2>
+    <div class="section-rule"></div>
+    <div class="cars-grid" id="car-grid"><div class="car-card">
+    <span class="car-badge badge-available">Available</span>
+    <div class="car-photo"><img src="car-1.png" alt="2008 Hyundai Santa Fe GLS"></div>
+    <div class="car-year">2008</div>
+    <div class="car-name">Hyundai Santa Fe GLS</div>
+    <div class="car-details">2.7L V6 · Automatic · 118,000 mi</div>
+    <div class="car-note">Clean SUV with roof rails, power everything, and a comfortable 7-passenger interior. Great daily driver with solid reliability.</div>
+\    <div class="car-price">$7,995</div>
+  </div><div class="car-card">
+    <span class="car-badge badge-available">Available</span>
+    <div class="car-photo"><img src="car-2.png" alt="2008 GMC Yukon SLT"></div>
+    <div class="car-year">2008</div>
+    <div class="car-name">GMC Yukon SLT</div>
+    <div class="car-details">5.3L V8 · 4WD · 142,000 mi</div>
+    <div class="car-note">Bold full-size SUV with a powerful V8, 4-wheel drive, 3rd row seating, and tow package. Great for families or hauling.</div>
+    <div class="car-price">$11,500</div>
+  </div><div class="car-card">
+    <span class="car-badge badge-available">Available</span>
+    <div class="car-photo"><img src="car-3.png" alt="2015 Ford Fusion SE"></div>
+    <div class="car-year">2015</div>
+    <div class="car-name">Ford Fusion SE</div>
+    <div class="car-details">1.5L EcoBoost · Automatic · 88,000 mi</div>
+    <div class="car-note">Sharp-looking sedan with blacked-out sport wheels, fog lights, and a comfortable interior. Smooth ride with great fuel economy.</div>
+    <div class="car-price">$10,995</div>
+  </div></div>
+  </section>
+
+  <hr class="full-divider">
+
+  <!-- FINANCING -->
+  <div class="finance-section reveal">
+    <div class="finance-inner">
+      <div class="section-label">Simple &amp; Transparent</div>
+      <h2 class="section-title">Easy <span>Financing</span></h2>
+      <div class="divider"></div>
+      <p style="font-size:13px;color:var(--text-muted);max-width:520px;margin:0 auto;line-height:1.8;">We make buying your next vehicle straightforward. Our streamlined financing process gets you on the road fast — no stress, no confusion.</p>
+
+      <div class="finance-steps">
+        <div class="finance-step">
+          <div class="step-num">01</div>
+          <div class="step-title">Choose a Vehicle</div>
+          <p class="step-desc">Browse our curated inventory and select the vehicle that fits your lifestyle and budget.</p>
+        </div>
+        <div class="finance-step">
+          <div class="step-num">02</div>
+          <div class="step-title">Get Pre-Approved</div>
+          <p class="step-desc">Quick and easy credit application. Most approvals within the same day.</p>
+        </div>
+        <div class="finance-step">
+          <div class="step-num">03</div>
+          <div class="step-title">Review Terms</div>
+          <p class="step-desc">We'll walk you through your financing options clearly — no hidden fees, no surprises.</p>
+        </div>
+        <div class="finance-step">
+          <div class="step-num">04</div>
+          <div class="step-title">Drive Away</div>
+          <p class="step-desc">Sign your paperwork and hit the road in your new vehicle, same day.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScwoeXR-m6XEC9Vz_frsTtXooCfqjHFv0NclC3UjIWr6_0fJA/viewform" target="_blank" class="btn-primary">Apply for Financing</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <!-- CONTACT + HOURS -->
+  <section class="reveal" style="max-width:1100px;">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact &amp; <span>Hours</span></h2>
+    <div class="section-rule"></div>
+
+    <div class="info-grid">
+      <div class="panel">
+        <div class="panel-title">Contact Us</div>
+
+        <a href="tel:6145957783" class="contact-item">
+          <div class="contact-icon"><svg><use href="icons.svg#icon-phone"/></svg></div>
+          <div>
+            <div class="contact-meta">Primary Phone</div>
+            <div class="contact-label">(614) 595-7783</div>
+          </div>
+        </a>
+
+        <a href="tel:7405623211" class="contact-item">
+          <div class="contact-icon"><svg><use href="icons.svg#icon-phone"/></svg></div>
+          <div>
+            <div class="contact-meta">Secondary Phone</div>
+            <div class="contact-label">(740) 562-3211</div>
+          </div>
+        </a>
+
+        <a href="mailto:nextridemotorsllc@gmail.com" class="contact-item">
+          <div class="contact-icon"><svg><use href="icons.svg#icon-email"/></svg></div>
+          <div>
+            <div class="contact-meta">Email</div>
+            <div class="contact-label">nextridemotorsllc@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://maps.app.goo.gl/GCfqZ9bQzQjF8QBX9" target="_blank" class="contact-item">
+          <div class="contact-icon"><svg><use href="icons.svg#icon-location"/></svg></div>
+          <div>
+            <div class="contact-meta">Location</div>
+            <div class="contact-label">Newark, Ohio — View on Map</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Open Hours</div>
+        <div class="hours-list" id="hours-list"><div class="hour-row">
+    <span class="hour-day">Sunday</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:0%"></div></div>
+    <span class="hour-time appt-time">By Appointment</span>
+  </div><div class="hour-row">
+    <span class="hour-day">Monday</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:44%"></div></div>
+    <span class="hour-time ">3:00 PM – 6:30 PM</span>
+  </div><div class="hour-row">
+    <span class="hour-day">Tuesday</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:38%"></div></div>
+    <span class="hour-time ">3:00 PM – 6:00 PM</span>
+  </div><div class="hour-row">
+    <span class="hour-day">Wednesday</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:38%"></div></div>
+    <span class="hour-time ">3:00 PM – 6:00 PM</span>
+  </div><div class="hour-row">
+    <span class="hour-day">Thursday</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:100%"></div></div>
+    <span class="hour-time ">10:00 AM – 6:00 PM</span>
+  </div><div class="hour-row today-row">
+    <span class="hour-day">Friday<span class="today-pill">Today</span></span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:100%"></div></div>
+    <span class="hour-time ">10:00 AM – 6:00 PM</span>
+  </div><div class="hour-row">
+    <span class="hour-day">Saturday</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:50%"></div></div>
+    <span class="hour-time ">10:00 AM – 4:00 PM</span>
+  </div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider">
+
+  <!-- FACEBOOK + QR -->
+  <div class="social-section reveal">
+    <div class="fb-panel">
+      <div class="fb-icon">
+        <svg><use href="icons.svg#icon-facebook"/></svg>
+      </div>
+      <div class="fb-name">Next Ride Motors LLC</div>
+      <p class="fb-handle">Follow us on Facebook</p>
+      <a href="https://www.facebook.com/nextridemotorsllc" target="_blank" class="btn-primary" style="margin-top:8px;font-size:10px;padding:12px 24px;">
+        Visit Our Page
+      </a>
+    </div>
+
+    <div class="qr-panel">
+      <div class="panel-title" style="width:100%">Scan to Connect</div>
+      <div class="qr-box" id="qr-container" title="https://www.facebook.com/nextridemotorsllc"><canvas width="120" height="120" style="display: none;"></canvas><img src="logo.png" style="display: block;"></div>
+      <div class="qr-label">Facebook QR Code</div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:4px;">Scan with your phone camera</p>
+    </div>
+  </div>
+
+  <hr class="full-divider">
+
+  <!-- APPOINTMENT BANNER -->
+  <div class="appt-banner reveal">
+    <div class="appt-label">⚠ Notice</div>
+    <p>
+      <strong>Temporary —</strong> We are only accepting appointments at this time.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Next Ride Motors LLC</div>
+    <p>Newark, Ohio &nbsp;·&nbsp; (614) 595-7783 &nbsp;·&nbsp; nextridemotorsllc@gmail.com</p>
+    <div style="margin-top:24px;">
+      <div class="footer-temp">⚠ Temporary: By Appointment Only</div>
+    </div>
+    <p style="margin-top:24px;font-size:10px;letter-spacing:1px;color:rgba(201,168,76,0.3);">© 2026 Next Ride Motors LLC — All Rights Reserved</p><!-- updated 2026 -->
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+// -- CANVAS BG --
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const particles = Array.from({length: 60}, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  r: Math.random() * 1.2 + 0.2,
+  alpha: Math.random() * 0.4 + 0.05,
+  speed: Math.random() * 0.25 + 0.03,
+  drift: (Math.random() - 0.5) * 0.15
+}));
+
+let t = 0;
+function drawBg() {
+  t++;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#080808';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  [{x:0.15,y:0.2,r:300,a:0.055},{x:0.85,y:0.15,r:250,a:0.04},{x:0.5,y:0.8,r:350,a:0.03}].forEach(o => {
+    const g = ctx.createRadialGradient(o.x*canvas.width,o.y*canvas.height,0,o.x*canvas.width,o.y*canvas.height,o.r);
+    const pulse = o.a + Math.sin(t*0.006)*0.01;
+    g.addColorStop(0, `rgba(201,168,76,${pulse})`);
+    g.addColorStop(1, 'rgba(201,168,76,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+  });
+
+  ctx.save();
+  const cx = canvas.width/2, hy = canvas.height*0.62;
+  ctx.globalAlpha = 0.04 + Math.sin(t*0.007)*0.01;
+  ctx.strokeStyle = '#C9A84C';
+  ctx.lineWidth = 0.5;
+  for(let i=-10;i<=10;i++){ctx.beginPath();ctx.moveTo(cx+i*70,canvas.height);ctx.lineTo(cx,hy);ctx.stroke();}
+  for(let i=0;i<8;i++){const p=Math.pow(i/8,2.2);const y=hy+(canvas.height-hy)*p;const sp=canvas.width*0.55*p;ctx.beginPath();ctx.moveTo(cx-sp,y);ctx.lineTo(cx+sp,y);ctx.stroke();}
+  ctx.restore();
+
+  particles.forEach(p => {
+    ctx.save();
+    ctx.globalAlpha = p.alpha*(0.7+Math.sin(t*0.015+p.x)*0.3);
+    ctx.fillStyle = '#F0D080';
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+    p.y -= p.speed; p.x += p.drift;
+    if(p.y<-5){p.y=canvas.height+5;p.x=Math.random()*canvas.width;}
+    if(p.x<0||p.x>canvas.width) p.drift*=-1;
+  });
+
+  requestAnimationFrame(drawBg);
+}
+drawBg();
+
+// -- HOURS --
+const HOURS = [
+  {name:'Sunday',    open:null, close:null, label:'By Appointment', appt:true},
+  {name:'Monday',    open:15,   close:18.5, label:'3:00 PM – 6:30 PM'},
+  {name:'Tuesday',   open:15,   close:18,   label:'3:00 PM – 6:00 PM'},
+  {name:'Wednesday', open:15,   close:18,   label:'3:00 PM – 6:00 PM'},
+  {name:'Thursday',  open:10,   close:18,   label:'10:00 AM – 6:00 PM'},
+  {name:'Friday',    open:10,   close:18,   label:'10:00 AM – 6:00 PM'},
+  {name:'Saturday',  open:10,   close:14,   label:'10:00 AM – 4:00 PM'},
+];
+
+const todayIdx = new Date().getDay();
+const maxHrs = 8;
+const hList = document.getElementById('hours-list');
+hList.innerHTML = '';
+
+HOURS.forEach((d, i) => {
+  const isToday = i === todayIdx;
+  const hrs = (d.open !== null && !d.appt) ? d.close - d.open : 0;
+  const pct = Math.round((hrs / maxHrs) * 100);
+  const timeClass = !d.open && !d.appt ? 'closed-time' : d.appt ? 'appt-time' : '';
+
+  const row = document.createElement('div');
+  row.className = 'hour-row' + (isToday ? ' today-row' : '');
+  row.innerHTML = `
+    <span class="hour-day">${d.name}${isToday ? '<span class="today-pill">Today</span>' : ''}</span>
+    <div class="hour-bar"><div class="hour-bar-fill" style="width:${pct}%"></div></div>
+    <span class="hour-time ${timeClass}">${d.label}</span>
+  `;
+  hList.appendChild(row);
+});
+
+// -- CARS INVENTORY (loaded from API) --
+const API = 'http://localhost:8000';
+const carIcon = `<svg viewBox="0 0 100 40"><use href="icons.svg#icon-car"/></svg>`;
+const badgeMap   = {available:'badge-available', pending:'badge-pending', sold:'badge-sold'};
+const badgeLabel = {available:'Available', pending:'Pending', sold:'Sold'};
+
+async function loadCars() {
+  const grid = document.getElementById('car-grid');
+  try {
+    const res  = await fetch(`${API}/api/cars`);
+    const cars = await res.json();
+    grid.innerHTML = '';
+    cars.forEach(c => {
+      const imgSrc = c.image ? `${API}${c.image}` : null;
+      const el = document.createElement('div');
+      el.className = 'car-card';
+      el.innerHTML = `
+        <span class="car-badge ${badgeMap[c.status]}">${badgeLabel[c.status]}</span>
+        ${imgSrc ? `<div class="car-photo"><img src="${imgSrc}" alt="${c.year} ${c.make} ${c.model}"></div>` : `<div class="car-icon">${carIcon}</div>`}
+        <div class="car-year">${c.year}</div>
+        <div class="car-name">${c.make} ${c.model}</div>
+        <div class="car-details">${c.details}</div>
+        ${c.note ? `<div class="car-note">${c.note}</div>` : ''}
+        <div class="car-bottom">
+          <div class="car-price">${c.price}</div>
+          ${c.link ? `<a href="${c.link}" target="_blank" class="btn-more-pics">📷 More Pictures</a>` : ''}
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+  } catch(e) {
+    grid.innerHTML = '<div style="padding:40px;text-align:center;color:rgba(255,255,255,0.3);font-size:12px;letter-spacing:2px;text-transform:uppercase;">Inventory unavailable — server offline</div>';
+  }
+}
+loadCars();
+
+// -- QR CODE --
+const qrContainer = document.getElementById('qr-container');
+qrContainer.innerHTML = '';
+try {
+  new QRCode(qrContainer, {
+    text: 'https://www.facebook.com/nextridemotorsllc',
+    width: 120, height: 120,
+    colorDark: '#000000', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+} catch(e) {
+  qrContainer.innerHTML = '<div style="width:120px;height:120px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;color:#888;text-align:center;padding:10px;">QR Code<br>Loading...</div>';
+}
+
+// -- SCROLL REVEAL --
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    } else {
+      e.target.classList.remove('visible');
+    }
+  });
+}, {threshold: 0.1});
+revealEls.forEach(el => obs.observe(el));
+</script>
+
+
+</body></html>

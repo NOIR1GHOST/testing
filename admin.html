@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Next Ride Motors LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #F0D080;
+  --gold-dark: #8B6914;
+  --gold-pale: #F5E6B8;
+  --black: #080808;
+  --dark: #111010;
+  --surface: #181410;
+  --surface2: #1E1A12;
+  --text-dim: rgba(201,168,76,0.55);
+  --text-muted: rgba(255,255,255,0.45);
+  --red: #ea4335;
+  --green: #06d6a0;
+}
+
+body { background: var(--black); color: #fff; font-family: 'Montserrat', sans-serif; min-height: 100vh; }
+
+/* ── Login Screen ─────────────────────────────────────── */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 20% 30%, rgba(201,168,76,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 70%, rgba(201,168,76,0.05) 0%, transparent 60%),
+              var(--black);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid rgba(201,168,76,0.25);
+  padding: 48px 40px;
+}
+
+.login-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 36px;
+}
+
+.field-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.field-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 20px;
+}
+
+.field-input:focus { border-color: var(--gold); background: rgba(201,168,76,0.04); }
+.field-input::placeholder { color: rgba(255,255,255,0.2); }
+
+select.field-input { cursor: pointer; }
+select.field-input option { background: #1a1a1a; }
+
+.btn-gold {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  color: #0a0800;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 4px;
+}
+
+.btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.login-error {
+  background: rgba(234,67,53,0.1);
+  border: 1px solid rgba(234,67,53,0.3);
+  color: #ea4335;
+  font-size: 11px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  display: none;
+  letter-spacing: 0.5px;
+}
+
+/* ── Dashboard ────────────────────────────────────────── */
+#dashboard { display: none; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,0.95);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+}
+
+.topbar-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+
+.topbar-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.btn-sm {
+  padding: 8px 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline-sm {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.4);
+}
+.btn-outline-sm:hover { background: rgba(201,168,76,0.08); border-color: var(--gold); }
+
+.btn-red-sm {
+  background: rgba(234,67,53,0.1);
+  color: var(--red);
+  border: 1px solid rgba(234,67,53,0.3);
+}
+.btn-red-sm:hover { background: rgba(234,67,53,0.2); }
+
+.content { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.content-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.content-title span { color: var(--gold); }
+
+.btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #0a0800;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-add:hover { filter: brightness(1.1); box-shadow: 0 4px 20px rgba(201,168,76,0.3); }
+
+/* ── Car Rows ─────────────────────────────────────────── */
+#cars-list { display: flex; flex-direction: column; gap: 2px; }
+
+.car-row {
+  background: var(--surface);
+  border: 1px solid rgba(201,168,76,0.1);
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+}
+
+.car-row:hover { border-color: rgba(201,168,76,0.3); }
+
+.car-thumb {
+  width: 100px;
+  height: 64px;
+  object-fit: cover;
+  background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.1);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.car-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.car-thumb-placeholder { font-size: 9px; letter-spacing: 1px; color: var(--text-dim); text-align: center; }
+
+.car-info { min-width: 0; }
+.car-row-year { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.car-row-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car-row-details { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; margin-top: 2px; }
+
+.car-row-price {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  min-width: 90px;
+  text-align: right;
+}
+
+.status-select {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 110px;
+}
+.status-select:focus { border-color: var(--gold); }
+.status-select option { background: #1a1a1a; font-size: 12px; }
+.status-available { color: var(--green); border-color: rgba(6,214,160,0.4); }
+.status-pending   { color: var(--gold);  border-color: rgba(201,168,76,0.4); }
+.status-sold      { color: var(--red);   border-color: rgba(234,67,53,0.4); }
+
+.row-actions { display: flex; gap: 8px; }
+
+.btn-edit {
+  padding: 8px 14px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-edit:hover { background: rgba(201,168,76,0.15); border-color: var(--gold); }
+
+.btn-delete {
+  padding: 8px 14px;
+  background: rgba(234,67,53,0.08);
+  border: 1px solid rgba(234,67,53,0.25);
+  color: var(--red);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-delete:hover { background: rgba(234,67,53,0.15); border-color: var(--red); }
+
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  border: 1px dashed rgba(201,168,76,0.15);
+}
+.empty-state p { font-size: 13px; color: var(--text-muted); }
+
+/* ── Modal ────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+  display: none;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid rgba(201,168,76,0.25);
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 40px;
+}
+
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.modal-title span { color: var(--gold); }
+
+.modal-sub {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 32px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.photo-preview {
+  width: 100%;
+  height: 160px;
+  background: rgba(201,168,76,0.04);
+  border: 1px dashed rgba(201,168,76,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.photo-preview:hover { border-color: var(--gold); }
+.photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+.photo-preview-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); text-align: center; padding: 12px; }
+
+.modal-actions { display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end; }
+
+.btn-cancel {
+  padding: 12px 24px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-muted);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-cancel:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+.btn-save {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: #0a0800;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-save:hover { filter: brightness(1.1); }
+.btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--surface);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-left: 3px solid var(--gold);
+  padding: 14px 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #fff;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  pointer-events: none;
+  max-width: 300px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.error { border-left-color: var(--red); }
+
+.loading { text-align: center; padding: 60px; color: var(--text-dim); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+
+@media (max-width: 700px) {
+  .car-row { grid-template-columns: 80px 1fr; gap: 12px; }
+  .car-row-price, .status-select, .row-actions { grid-column: 1 / -1; }
+  .row-actions { justify-content: flex-end; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal { padding: 28px 20px; }
+  .topbar { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Login Screen ──────────────────────────────────────────────────────── -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Next Ride Motors LLC</div>
+    <div class="login-sub">Admin Panel</div>
+
+    <div class="login-error" id="login-error"></div>
+
+    <label class="field-label">Username</label>
+    <input id="login-user" class="field-input" type="text" placeholder="admin" autocomplete="username">
+
+    <label class="field-label">Password</label>
+    <input id="login-pass" class="field-input" type="password" placeholder="••••••••" autocomplete="current-password">
+
+    <button class="btn-gold" id="login-btn" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- ── Dashboard ─────────────────────────────────────────────────────────── -->
+<div id="dashboard">
+  <nav class="topbar">
+    <div class="topbar-logo">Next Ride Motors</div>
+    <div class="topbar-right">
+      <span class="topbar-label">Admin Panel</span>
+      <button class="btn-sm btn-outline-sm" onclick="window.open('/index-optimized.html','_blank')">View Site</button>
+      <button class="btn-sm btn-red-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="content-header">
+      <div>
+        <div class="content-title">Vehicle <span>Inventory</span></div>
+      </div>
+      <button class="btn-add" onclick="openAddModal()">+ Add Vehicle</button>
+    </div>
+
+    <div id="cars-list"><div class="loading">Loading inventory...</div></div>
+  </div>
+</div>
+
+<!-- ── Add / Edit Modal ───────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="car-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Add <span>Vehicle</span></div>
+    <div class="modal-sub" id="modal-sub">Enter vehicle details below</div>
+
+    <div
+      class="photo-preview"
+      id="photo-preview"
+      onclick="document.getElementById('photo-file').click()"
+      title="Click to upload photo"
+    >
+      <div class="photo-preview-label">Click to upload photo<br><span style="opacity:0.5;font-size:9px;">JPG, PNG, WEBP</span></div>
+    </div>
+    <input type="file" id="photo-file" accept="image/*" style="display:none" onchange="previewPhoto(this)">
+
+    <div class="form-row">
+      <div>
+        <label class="field-label">Year</label>
+        <input id="f-year" class="field-input" type="text" placeholder="2015">
+      </div>
+      <div>
+        <label class="field-label">Status</label>
+        <select id="f-status" class="field-input">
+          <option value="available">Available</option>
+          <option value="pending">Pending</option>
+          <option value="sold">Sold</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div>
+        <label class="field-label">Make</label>
+        <input id="f-make" class="field-input" type="text" placeholder="Ford">
+      </div>
+      <div>
+        <label class="field-label">Model</label>
+        <input id="f-model" class="field-input" type="text" placeholder="Fusion SE">
+      </div>
+    </div>
+
+    <label class="field-label">Details (engine, transmission, mileage)</label>
+    <input id="f-details" class="field-input" type="text" placeholder="1.5L EcoBoost · Automatic · 88,000 mi">
+
+    <label class="field-label">Note / Description</label>
+    <input id="f-note" class="field-input" type="text" placeholder="Short description shown on the listing...">
+
+    <label class="field-label">Price</label>
+    <input id="f-price" class="field-input" type="text" placeholder="$10,995">
+
+    <label class="field-label">More Pictures Link (optional)</label>
+    <input id="f-link" class="field-input" type="text" placeholder="https://drive.google.com/...">
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" id="modal-save-btn" onclick="saveCar()">Save Vehicle</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toast ──────────────────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+
+<script>
+const API = 'http://localhost:8000';
+let token  = localStorage.getItem('nrm_token') || null;
+let editId = null;
+
+// ── Auth ──────────────────────────────────────────────────────────────────────
+async function doLogin() {
+  const btn  = document.getElementById('login-btn');
+  const err  = document.getElementById('login-error');
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+
+  err.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+
+  try {
+    const res = await fetch(`${API}/api/auth/login`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username: user, password: pass})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Login failed');
+    token = data.access_token;
+    localStorage.setItem('nrm_token', token);
+    showDashboard();
+  } catch(e) {
+    err.textContent = e.message;
+    err.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Sign In';
+  }
+}
+
+document.getElementById('login-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function logout() {
+  localStorage.removeItem('nrm_token');
+  token = null;
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  if (token) {
+    showDashboard();
+  }
+});
+
+function showDashboard() {
+  document.getElementById('login-screen').style.display  = 'none';
+  document.getElementById('dashboard').style.display = 'block';
+  loadCars();
+}
+
+// ── Load Cars ─────────────────────────────────────────────────────────────────
+async function loadCars() {
+  const list = document.getElementById('cars-list');
+  list.innerHTML = '<div class="loading">Loading inventory...</div>';
+
+  try {
+    const res  = await fetch(`${API}/api/cars`);
+    const cars = await res.json();
+
+    if (!cars.length) {
+      list.innerHTML = '<div class="empty-state"><p>No vehicles in inventory. Click "+ Add Vehicle" to get started.</p></div>';
+      return;
+    }
+
+    list.innerHTML = '';
+    cars.forEach(c => list.appendChild(buildRow(c)));
+  } catch(e) {
+    list.innerHTML = `<div class="empty-state"><p style="color:var(--red)">Could not connect to server. Make sure start.bat is running.</p></div>`;
+  }
+}
+
+function buildRow(c) {
+  const row = document.createElement('div');
+  row.className = 'car-row';
+  row.dataset.id = c.id;
+
+  const imgSrc = c.image ? `${API}${c.image}` : null;
+  const thumbHtml = imgSrc
+    ? `<div class="car-thumb"><img src="${imgSrc}" alt="${c.make} ${c.model}" onerror="this.parentElement.innerHTML='<div class=car-thumb-placeholder>No Photo</div>'"></div>`
+    : `<div class="car-thumb"><div class="car-thumb-placeholder">No Photo</div></div>`;
+
+  const statusClass = `status-${c.status}`;
+
+  row.innerHTML = `
+    ${thumbHtml}
+    <div class="car-info">
+      <div class="car-row-year">${c.year}</div>
+      <div class="car-row-name">${c.make} ${c.model}</div>
+      <div class="car-row-details">${c.details}</div>
+    </div>
+    <div class="car-row-price">${c.price}</div>
+    <select class="status-select ${statusClass}" onchange="updateStatus(${c.id}, this)">
+      <option value="available" ${c.status==='available'?'selected':''}>Available</option>
+      <option value="pending"   ${c.status==='pending'  ?'selected':''}>Pending</option>
+      <option value="sold"      ${c.status==='sold'     ?'selected':''}>Sold</option>
+    </select>
+    <div class="row-actions">
+      <button class="btn-edit" onclick="openEditModal(${c.id})">Edit</button>
+      <button class="btn-delete" onclick="deleteCar(${c.id}, '${c.year} ${c.make} ${c.model}')">Delete</button>
+    </div>
+  `;
+  return row;
+}
+
+// ── Status quick-update ───────────────────────────────────────────────────────
+async function updateStatus(id, select) {
+  const newStatus = select.value;
+  select.className = `status-select status-${newStatus}`;
+
+  try {
+    const res = await fetch(`${API}/api/cars/${id}`, {
+      method: 'PATCH',
+      headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`},
+      body: JSON.stringify({status: newStatus})
+    });
+    if (res.status === 401) { logout(); return; }
+    if (!res.ok) throw new Error('Update failed');
+    toast('Status updated');
+  } catch(e) {
+    toast(e.message, true);
+  }
+}
+
+// ── Delete ────────────────────────────────────────────────────────────────────
+async function deleteCar(id, name) {
+  if (!confirm(`Delete "${name}"?\n\nThis cannot be undone.`)) return;
+
+  try {
+    const res = await fetch(`${API}/api/cars/${id}`, {
+      method: 'DELETE',
+      headers: {'Authorization': `Bearer ${token}`}
+    });
+    if (res.status === 401) { logout(); return; }
+    if (!res.ok) throw new Error('Delete failed');
+    toast('Vehicle deleted');
+    loadCars();
+  } catch(e) {
+    toast(e.message, true);
+  }
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+function openAddModal() {
+  editId = null;
+  document.getElementById('modal-title').innerHTML = 'Add <span>Vehicle</span>';
+  document.getElementById('modal-sub').textContent = 'Enter vehicle details below';
+  clearForm();
+  document.getElementById('car-modal').style.display = 'flex';
+}
+
+async function openEditModal(id) {
+  editId = id;
+  document.getElementById('modal-title').innerHTML = 'Edit <span>Vehicle</span>';
+  document.getElementById('modal-sub').textContent = 'Update vehicle details';
+
+  try {
+    const res  = await fetch(`${API}/api/cars`);
+    const cars = await res.json();
+    const car  = cars.find(c => c.id === id);
+    if (!car) return;
+
+    document.getElementById('f-year').value    = car.year    || '';
+    document.getElementById('f-make').value    = car.make    || '';
+    document.getElementById('f-model').value   = car.model   || '';
+    document.getElementById('f-details').value = car.details || '';
+    document.getElementById('f-note').value    = car.note    || '';
+    document.getElementById('f-price').value   = car.price   || '';
+    document.getElementById('f-link').value    = car.link    || '';
+    document.getElementById('f-status').value  = car.status  || 'available';
+
+    const preview = document.getElementById('photo-preview');
+    if (car.image) {
+      preview.innerHTML = `<img src="${API}${car.image}" alt="current photo" onerror="this.parentElement.innerHTML='<div class=photo-preview-label>No Photo</div>'">`;
+    } else {
+      preview.innerHTML = '<div class="photo-preview-label">Click to upload photo<br><span style="opacity:0.5;font-size:9px;">JPG, PNG, WEBP</span></div>';
+    }
+
+    document.getElementById('photo-file').value = '';
+    document.getElementById('car-modal').style.display = 'flex';
+  } catch(e) {
+    toast('Could not load car data', true);
+  }
+}
+
+function closeModal() {
+  document.getElementById('car-modal').style.display = 'none';
+  clearForm();
+}
+
+function clearForm() {
+  ['f-year','f-make','f-model','f-details','f-note','f-price','f-link'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('f-status').value = 'available';
+  document.getElementById('photo-file').value = '';
+  document.getElementById('photo-preview').innerHTML = '<div class="photo-preview-label">Click to upload photo<br><span style="opacity:0.5;font-size:9px;">JPG, PNG, WEBP</span></div>';
+}
+
+function previewPhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('photo-preview').innerHTML = `<img src="${e.target.result}" alt="preview">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ── Save (Add or Edit) ────────────────────────────────────────────────────────
+async function saveCar() {
+  const btn = document.getElementById('modal-save-btn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  const year    = document.getElementById('f-year').value.trim();
+  const make    = document.getElementById('f-make').value.trim();
+  const model   = document.getElementById('f-model').value.trim();
+  const details = document.getElementById('f-details').value.trim();
+  const note    = document.getElementById('f-note').value.trim();
+  const price   = document.getElementById('f-price').value.trim();
+  const link    = document.getElementById('f-link').value.trim();
+  const status  = document.getElementById('f-status').value;
+  const file    = document.getElementById('photo-file').files[0];
+
+  if (!year || !make || !model || !price) {
+    toast('Year, make, model, and price are required', true);
+    btn.disabled = false;
+    btn.textContent = 'Save Vehicle';
+    return;
+  }
+
+  try {
+    if (editId) {
+      // PATCH — only update fields, handle photo separately if new file uploaded
+      if (file) {
+        // Re-add as new entry is not ideal — do form upload for edit with photo
+        const form = new FormData();
+        form.append('year', year); form.append('make', make);
+        form.append('model', model); form.append('details', details);
+        form.append('note', note); form.append('price', price);
+        form.append('status', status); form.append('image', file);
+
+        // Delete old + re-add (simplest approach for photo replacement)
+        await fetch(`${API}/api/cars/${editId}`, {
+          method: 'DELETE',
+          headers: {'Authorization': `Bearer ${token}`}
+        });
+        const res = await fetch(`${API}/api/cars`, {
+          method: 'POST',
+          headers: {'Authorization': `Bearer ${token}`},
+          body: form
+        });
+        if (!res.ok) throw new Error('Save failed');
+      } else {
+        const res = await fetch(`${API}/api/cars/${editId}`, {
+          method: 'PATCH',
+          headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`},
+          body: JSON.stringify({year, make, model, details, note, price, status})
+        });
+        if (res.status === 401) { logout(); return; }
+        if (!res.ok) throw new Error('Save failed');
+      }
+      toast('Vehicle updated');
+    } else {
+      const form = new FormData();
+      form.append('year', year); form.append('make', make);
+      form.append('model', model); form.append('details', details);
+      form.append('note', note); form.append('price', price);
+      form.append('status', status);
+      if (file) form.append('image', file);
+
+      const res = await fetch(`${API}/api/cars`, {
+        method: 'POST',
+        headers: {'Authorization': `Bearer ${token}`},
+        body: form
+      });
+      if (res.status === 401) { logout(); return; }
+      if (!res.ok) throw new Error('Save failed');
+      toast('Vehicle added');
+    }
+
+    closeModal();
+    loadCars();
+  } catch(e) {
+    toast(e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Save Vehicle';
+  }
+}
+
+// close modal on overlay click
+document.getElementById('car-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+// ── Toast ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = 'toast', 3000);
+}
+</script>
+</body>
+</html>
